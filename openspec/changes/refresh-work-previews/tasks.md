@@ -14,4 +14,4 @@
 
 - [x] 3.1 `tsc --noEmit` e `npm run build` sem erro
 - [x] 3.2 No `out/` servido localmente, em 1440 × 900 e 390 × 844: os dois carrosséis passam por todos os slides, a barra de endereço acompanha, nenhum slide é pulado depois de clique, o avanço automático continua sem interação, sem erro no console
-- [ ] 3.3 Conferir em https://rayanneblima.github.io/ depois do deploy
+- [x] 3.3 Conferir em https://rayanneblima.github.io/ depois do deploy (05.10: imagens 200, os dois carrosséis passam por todos os slides, sem erro)
