@@ -22,10 +22,16 @@
 
 ## 3. Publicação e conferência
 
-- [ ] 3.1 Commit e push na `main`; acompanhar o workflow `Deploy to GitHub Pages`
-- [ ] 3.2 `curl -s https://rayanneblima.github.io/` mostra título, `og:image`, canônica e `refresh`; abrir no navegador
+- [x] 3.1 Commit e push na `main`; acompanhar o workflow `Deploy to GitHub Pages`
+      - 20/10/2026: publicado; os três workflows do dia terminaram em `success` (o último, 39481782540, com o
+        `npm audit fix`)
+- [x] 3.2 `curl -s https://rayanneblima.github.io/` mostra título, `og:image`, canônica e `refresh`; abrir no navegador
       chega em `/pt/`
+      - 04/11/2026: título "Rayanne B. Lima — Full Stack Engineer", `og:image` `/images/og/og-image.png` (200,
+        166 KB), canônica `/pt/`, `refresh` `0; url=/pt/`, nenhum `__next_error__`
 - [ ] 3.3 Colar o link sem caminho no WhatsApp e no LinkedIn (Post Inspector) e conferir título e imagem
+      - 04/11/2026: fica com a Rayanne (precisa do WhatsApp e do login no LinkedIn). As tags que a prévia lê estão no
+        ar (3.2); a change foi arquivada sem esperar esta conferência
 
 ## 4. Search Console (D4)
 
@@ -39,7 +45,9 @@
 - [x] 4.3 (Rayanne) Clicar em "Verificar" no GSC e enviar `https://rayanneblima.github.io/sitemap.xml`
       - 20/10/2026: sitemap enviado (a URL responde 200, 3 URLs, `lastmod` do build). Logo após o envio o GSC mostrou
         "Não foi possível buscar", status inicial comum; conferir no próximo rastreio.
-- [ ] 4.4 Pelo MCP do GSC: `list_sites` mostra a propriedade; `inspect_url` de `/pt/` (anotar o estado)
+- [x] 4.4 Pelo MCP do GSC: `list_sites` mostra a propriedade; `inspect_url` de `/pt/` (anotar o estado)
+      - 04/11/2026: `https://rayanneblima.github.io/` em `list_sites` (siteOwner). `/pt/`: "Submitted and indexed",
+        rastreada em 02/11, robots liberado, veredito PASS. Sitemap sem erro, ainda "pending" desde o envio de 20/10
 
 ## 5. Fechamento
 
@@ -49,4 +57,6 @@
       > o domínio do GitHub), Image alt text com 1 (logo da tela de abertura, decorativo), Plaintext email (o e-mail de
       > contato, aceito), Domain Age, HTML page size (232 KB, payload do Next), Inline CSS, Media query, Meta description e
       > Modern media, avisos aceitos.
-- [ ] 5.2 Duas semanas depois: `search_analytics` do GSC (cliques, impressões, consultas) anotado no mesmo arquivo
+- [x] 5.2 Duas semanas depois: `search_analytics` do GSC (cliques, impressões, consultas) anotado no mesmo arquivo
+      - 04/11/2026 (21/10 a 03/11): 0 cliques, 11 impressões, posição média 11,2, tudo em `/pt/`. Consultas: "rayanne b"
+        (posição 3) e "rayanne lima" (posição 10). A partir daqui, a Sofia (Tucano) acompanha toda segunda

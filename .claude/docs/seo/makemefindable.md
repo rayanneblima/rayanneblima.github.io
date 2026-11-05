@@ -32,12 +32,19 @@ $ curl -s https://rayanneblima.github.io/ -w "%{http_code} %{size_download}\n" -
 
 ## 2ª leitura (depois do deploy)
 
-Pendente (tarefa 5.1).
+Ver "2ª rodada" abaixo.
 
 ## Search Console
 
-Pendente (tarefas 4.x e 5.2).
+Feito em 20/10 (4.1 a 4.3); conferência de 04/11 abaixo.
 
 ## 2ª rodada (20/10/2026): 78,05%
 
-Igual à de 19/10. Detalhe na tarefa 5.1 de `openspec/changes/fix-root-and-crawlability/tasks.md`.
+Igual à de 19/10. Detalhe na tarefa 5.1 de `openspec/changes/archive/2026-11-05-fix-root-and-crawlability/tasks.md`.
+
+## Search Console, duas semanas depois (04/11/2026)
+
+- `/pt/` indexada ("Submitted and indexed", rastreada em 02/11, PASS). Sitemap sem erro, ainda "pending".
+- 21/10 a 03/11: 0 cliques, 11 impressões, posição média 11,2, tudo em `/pt/`. Consultas: "rayanne b" (posição 3) e
+  "rayanne lima" (posição 10).
+- Daqui em diante, o acompanhamento semanal fica com a agente Sofia, no Tucano.
