@@ -24,9 +24,37 @@ export function TextScramble({
   const hasAnimated = useRef(false);
 
   useEffect(() => {
+    let stop: (() => void) | undefined;
+
+    const runScramble = () => {
+      let iteration = 0;
+      const totalIterations = text.length;
+
+      const interval = setInterval(() => {
+        setDisplay(
+          text
+            .split("")
+            .map((char, i) => {
+              if (char === " ") return " ";
+              if (i < iteration) return text[i];
+              return CHARS[Math.floor(Math.random() * CHARS.length)];
+            })
+            .join("")
+        );
+
+        iteration += 1 / 2;
+        if (iteration >= totalIterations) {
+          clearInterval(interval);
+          setDisplay(text);
+        }
+      }, speed);
+
+      stop = () => clearInterval(interval);
+    };
+
     if (!triggerOnView) {
       runScramble();
-      return;
+      return () => stop?.();
     }
 
     const el = ref.current;
@@ -42,35 +70,11 @@ export function TextScramble({
       { threshold: 0.5 }
     );
     obs.observe(el);
-    return () => obs.disconnect();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, triggerOnView]);
-
-  function runScramble() {
-    let iteration = 0;
-    const totalIterations = text.length;
-
-    const interval = setInterval(() => {
-      setDisplay(
-        text
-          .split("")
-          .map((char, i) => {
-            if (char === " ") return " ";
-            if (i < iteration) return text[i];
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join("")
-      );
-
-      iteration += 1 / 2;
-      if (iteration >= totalIterations) {
-        clearInterval(interval);
-        setDisplay(text);
-      }
-    }, speed);
-
-    return () => clearInterval(interval);
-  }
+    return () => {
+      obs.disconnect();
+      stop?.();
+    };
+  }, [text, triggerOnView, speed]);
 
   return (
     <span ref={ref} className={className}>
