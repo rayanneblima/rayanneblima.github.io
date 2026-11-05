@@ -29,9 +29,10 @@
       chega em `/pt/`
       - 04/11/2026: título "Rayanne B. Lima — Full Stack Engineer", `og:image` `/images/og/og-image.png` (200,
         166 KB), canônica `/pt/`, `refresh` `0; url=/pt/`, nenhum `__next_error__`
-- [ ] 3.3 Colar o link sem caminho no WhatsApp e no LinkedIn (Post Inspector) e conferir título e imagem
+- [x] 3.3 Colar o link sem caminho no WhatsApp e no LinkedIn (Post Inspector) e conferir título e imagem
       - 04/11/2026: fica com a Rayanne (precisa do WhatsApp e do login no LinkedIn). As tags que a prévia lê estão no
         ar (3.2); a change foi arquivada sem esperar esta conferência
+      > 05/11/2026: prévia do link conferida pela Rayanne, ok.
 
 ## 4. Search Console (D4)
 
