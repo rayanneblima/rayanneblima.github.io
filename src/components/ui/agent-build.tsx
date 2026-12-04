@@ -23,8 +23,9 @@ export interface AgentTag {
   side: TagSide;
 }
 
-/* Seta + balão: o mesmo desenho no enxame e no badge parado. */
-export function TagBubble({ label, color, ink, side }: AgentTag) {
+/* Seta + balão: o mesmo desenho no enxame e no badge parado. No enxame (decorative) o texto vem
+   do CSS (::before), porque é cópia decorativa e passa por fades que não são conteúdo. */
+export function TagBubble({ label, color, ink, side, decorative = false }: AgentTag & { decorative?: boolean }) {
   const isRight = side === "right";
   return (
     <div className={isRight ? "flex flex-row-reverse items-start" : undefined}>
@@ -48,9 +49,13 @@ export function TagBubble({ label, color, ink, side }: AgentTag) {
         className={`${isRight ? "mr-2 mt-1" : "ml-2.5 -mt-1"} w-max rounded-full px-3 py-1.5 shadow-lg backdrop-blur-sm`}
         style={{ backgroundColor: color, boxShadow: `0 4px 20px ${color}40` }}
       >
-        <span className="whitespace-nowrap text-xs font-semibold leading-none tracking-wide" style={{ color: ink }}>
-          {label}
-        </span>
+        {decorative ? (
+          <span className="build-text whitespace-nowrap text-xs font-semibold leading-none tracking-wide" style={{ color: ink }} data-text={label} />
+        ) : (
+          <span className="whitespace-nowrap text-xs font-semibold leading-none tracking-wide" style={{ color: ink }}>
+            {label}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -210,7 +215,7 @@ export function AgentBuild({ tags }: { tags: AgentTag[] }) {
       sel.style.cssText = `left:${r.left + sx - 4}px;top:${r.top + sy - 4}px;width:${r.width + 8}px;height:${r.height + 8}px`;
       sel.innerHTML = "<i></i><i></i><i></i><i></i>";
       const label = el.getAttribute("data-label");
-      if (label) { const b = document.createElement("b"); b.textContent = label; sel.appendChild(b); }
+      if (label) { const b = document.createElement("b"); b.className = "build-text"; b.dataset.text = label; sel.appendChild(b); }
       layer!.appendChild(sel); made.push(sel);
       if (el.tagName === "H1" || el.getAttribute("data-label") === "cta · 2") {
         const v = document.createElement("div");
@@ -415,7 +420,7 @@ export function AgentBuild({ tags }: { tags: AgentTag[] }) {
         {tags.map((tag, i) => (
           <div key={tag.label} ref={(el) => { agentRefs.current[i] = el; }} className="build-agent">
             <div className="build-agent-body" style={{ animationDelay: `${0.12 + i * 0.06}s` }}>
-              <TagBubble {...tag} />
+              <TagBubble {...tag} decorative />
             </div>
           </div>
         ))}

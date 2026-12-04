@@ -208,9 +208,11 @@ html.build .build-swarm { display: block; }
 .build-sel i:nth-child(4) { right: -4px; bottom: -4px; }
 .build-sel b {
   position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%);
-  background: var(--color-accent); color: #fff; font: 600 10px/1 var(--font-mono);
+  background: var(--color-accent-hover); color: #fff; font: 600 10px/1 var(--font-mono); /* 4,5:1+ nos dois temas */
   padding: 4px 6px; border-radius: 2px; white-space: nowrap;
 }
+/* Texto das cópias decorativas (enxame e rótulos das caixas): vem do CSS, fora do conteúdo. */
+.build-text::before { content: attr(data-text); }
 .build-guide { position: absolute; background: #dc2590; opacity: 0.6; transition: opacity 0.5s ease; }
 .build-guide.v { width: 1.5px; transform-origin: top; animation: build-grow-v 0.45s ease-out both; }
 .build-guide.h { height: 1.5px; transform-origin: left; background: var(--color-accent); animation: build-grow-h 0.45s ease-out both; }

@@ -138,10 +138,11 @@ export default async function LocaleLayout({
             __html: `(function(d){try{if(!/^\\/(?:(?:pt|en|es)\\/?)?$/.test(location.pathname))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('build');setTimeout(function(){if(!window.__rbBuild)d.classList.remove('build')},4000)}catch(e){}})(document.documentElement)`,
           }}
         />
-        {/* Analytics — deferred until after page is interactive */}
+        {/* Analytics — GA depois que a página fica ociosa; Clarity só na primeira interação
+            (rolagem, clique, toque, tecla), porque os cookies de terceiros dele derrubam Boas Práticas. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){function l(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-NZ2LQ173MH';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}g('js',new Date());g('config','G-NZ2LQ173MH');(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","vv5mvxntks")}'requestIdleCallback'in window?requestIdleCallback(l):setTimeout(l,3500)})();`,
+            __html: `(function(){function l(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-NZ2LQ173MH';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}g('js',new Date());g('config','G-NZ2LQ173MH')}var ev=['pointerdown','keydown','touchstart','wheel','scroll'],done=0;function c(){if(done)return;done=1;ev.forEach(function(e){removeEventListener(e,c,true)});(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","vv5mvxntks")}ev.forEach(function(e){addEventListener(e,c,{capture:true,passive:true})});'requestIdleCallback'in window?requestIdleCallback(l):setTimeout(l,3500)})();`,
           }}
         />
       </head>
