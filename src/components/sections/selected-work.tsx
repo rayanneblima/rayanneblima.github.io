@@ -51,7 +51,7 @@ const projectPreviews: Record<string, PreviewSlide[]> = {
   deskbee: [{ src: "/images/preview-deskbee.png" }],
   sosuba: [{ src: "/images/preview-sosuba.png" }],
   useimob: [
-    { src: "/images/preview-useimob.png" },
+    { src: "/images/preview-useimob.webp" },
     {
       src: "/images/preview-useimob-marcia-antonia.webp",
       url: "https://marciaantoniaimoveis.net.br",
