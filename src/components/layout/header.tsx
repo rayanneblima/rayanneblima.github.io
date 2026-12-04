@@ -118,6 +118,8 @@ export function Header() {
           {isHome ? (
             <a
               href="#hero"
+              data-build="box"
+              data-label="logo"
               className="flex items-center gap-2 hover:opacity-80 transition-opacity duration-300"
             >
               <img src="/images/logo-icon.webp" alt="R" width={28} height={28} className="h-7 w-7" />
@@ -138,7 +140,7 @@ export function Header() {
           )}
 
           {/* Nav */}
-          <nav className="hidden md:flex items-center gap-0.5" aria-label="Main">
+          <nav data-build="box" data-label="nav · 5" className="hidden md:flex items-center gap-0.5" aria-label="Main">
             {navItems.map((item) =>
               isHome ? (
                 <a
@@ -173,7 +175,7 @@ export function Header() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2">
+          <div data-build="box" data-label="i18n · tema" className="flex items-center gap-2">
             <LanguageSwitcher />
             <button
               onClick={toggleTheme}

@@ -20,6 +20,12 @@
       "cv": "Baixar currículo",
       "cvPt": "Currículo em PT-BR",
       "cvEn": "Resume in English"
+    },
+    "build": {
+      "agents": "agentes",
+      "layers": "camadas",
+      "skip": "Pular",
+      "finished": "Construído por {agents} agentes em {secs}s"
     }
   },
   "positioning": {

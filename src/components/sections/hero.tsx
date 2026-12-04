@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { m, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "@/components/ui/magnetic-button";
-import { TextScramble } from "@/components/ui/text-scramble";
+import { AgentBuild, TagBubble, type AgentTag } from "@/components/ui/agent-build";
 
 /* ─── Floating particle (CSS animation — no JS on main thread) ─── */
 function Particle({ x, y, size, delay }: { x: number; y: number; size: number; delay: number }) {
@@ -57,85 +57,36 @@ function GradientOrb({
   );
 }
 
-/* ─── Collaborative cursor tag (CSS animations — compositor thread) ─── */
+/* ─── Collaborative cursor tag (CSS animations — compositor thread) ───
+   Também é o "pouso" dos agentes do loading (AgentBuild): data-agent-home. */
 const DRIFT_CLASSES = ["cursor-drift-1", "cursor-drift-2", "cursor-drift-3", "cursor-drift-4"] as const;
 
-function CursorTag({
-  label,
-  color,
-  x,
-  y,
-  delay = 0,
-  driftIndex,
-  side = "left",
-}: {
-  label: string;
-  color: string;
-  x: string;
-  y: string;
-  delay?: number;
-  driftIndex: number;
-  side?: "left" | "right";
-}) {
-  const isRight = side === "right";
-
+function CursorTag({ tag, x, y, delay, driftIndex }: { tag: AgentTag; x: string; y: string; delay: number; driftIndex: number }) {
   return (
     <div
-      className="absolute pointer-events-none hidden lg:block"
-      style={{
-        left: x,
-        top: y,
-        animation: `cursor-tag-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both`,
-      }}
+      className="cursor-tag absolute pointer-events-none hidden lg:block"
+      style={{ left: x, top: y, animationDelay: `${delay}s` }}
     >
-      <div
-        className={`${DRIFT_CLASSES[driftIndex % DRIFT_CLASSES.length]} ${isRight ? "flex flex-row-reverse items-start" : ""}`}
-      >
-        {/* Cursor SVG — mirrored horizontally for right-side arrow */}
-        <svg
-          width="14"
-          height="17"
-          viewBox="0 0 14 17"
-          fill="none"
-          style={isRight ? { transform: "scaleX(-1)" } : undefined}
-        >
-          <path
-            d="M0.5 0.5L13 9.5H5.5L3 16.5L0.5 0.5Z"
-            fill={color}
-            stroke="rgba(255,255,255,0.3)"
-            strokeWidth="0.6"
-            strokeLinejoin="round"
-          />
-        </svg>
-        {/* Label bubble */}
-        <div
-          className={`${isRight ? "mr-2 mt-1" : "ml-2.5 -mt-1"} cursor-label-pulse rounded-full px-3 py-1.5 shadow-lg backdrop-blur-sm`}
-          style={{
-            backgroundColor: color,
-            boxShadow: `0 4px 20px ${color}40`,
-            animationDelay: `${delay * 0.3}s`,
-          }}
-        >
-          <span className="whitespace-nowrap text-xs font-semibold leading-none text-white tracking-wide">
-            {label}
-          </span>
+      <div className={DRIFT_CLASSES[driftIndex % DRIFT_CLASSES.length]}>
+        <div data-agent-home={tag.label} className="cursor-label-pulse" style={{ animationDelay: `${delay * 0.3}s` }}>
+          <TagBubble {...tag} />
         </div>
       </div>
     </div>
   );
 }
 
-const SPLASH_OFFSET = 2.3; // cursor tags appear after splash fades
 const cursorTags = [
-  { label: "Vue.js",             color: "#42b883", x: "2%",  y: "18%", delay: SPLASH_OFFSET + 0.2, side: "right" as const, driftIndex: 0 },
-  { label: "TypeScript",         color: "#3178c6", x: "85%", y: "15%", delay: SPLASH_OFFSET + 0.4, side: "left"  as const, driftIndex: 1 },
-  { label: "Design Systems",     color: "#dc2590", x: "1%",  y: "55%", delay: SPLASH_OFFSET + 0.6, side: "right" as const, driftIndex: 2 },
-  { label: "Acessibilidade",     color: "#10b981", x: "83%", y: "55%", delay: SPLASH_OFFSET + 0.3, side: "left"  as const, driftIndex: 3 },
-  { label: "Prompt Engineering",  color: "#8b5cf6", x: "3%",  y: "36%", delay: SPLASH_OFFSET + 0.8, side: "right" as const, driftIndex: 0 },
-  { label: "Testes E2E",         color: "#f59e0b", x: "87%", y: "38%", delay: SPLASH_OFFSET + 0.5, side: "left"  as const, driftIndex: 1 },
-  { label: "Next.js",            color: "#a78bfa", x: "2%",  y: "75%", delay: SPLASH_OFFSET + 1.0, side: "right" as const, driftIndex: 2 },
-  { label: "Product Thinking",   color: "#06b6d4", x: "80%", y: "74%", delay: SPLASH_OFFSET + 0.7, side: "left"  as const, driftIndex: 3 },
+  { label: "Vue.js",             color: "#42b883", ink: "#0b0b0f", x: "2%",  y: "18%", delay: 0.2, side: "right" as const, driftIndex: 0 },
+  { label: "TypeScript",         color: "#3178c6", ink: "#ffffff", x: "85%", y: "15%", delay: 0.4, side: "left"  as const, driftIndex: 1 },
+  { label: "Design Systems",     color: "#d0237f", ink: "#ffffff", x: "1%",  y: "55%", delay: 0.6, side: "right" as const, driftIndex: 2 },
+  { label: "Acessibilidade",     color: "#10b981", ink: "#0b0b0f", x: "83%", y: "55%", delay: 0.3, side: "left"  as const, driftIndex: 3 },
+  { label: "Prompt Engineering", color: "#8250f0", ink: "#ffffff", x: "3%",  y: "36%", delay: 0.8, side: "right" as const, driftIndex: 0 },
+  { label: "Testes E2E",         color: "#f59e0b", ink: "#0b0b0f", x: "87%", y: "38%", delay: 0.5, side: "left"  as const, driftIndex: 1 },
+  { label: "Next.js",            color: "#a78bfa", ink: "#0b0b0f", x: "2%",  y: "75%", delay: 1.0, side: "right" as const, driftIndex: 2 },
+  { label: "Product Thinking",   color: "#06b6d4", ink: "#0b0b0f", x: "80%", y: "74%", delay: 0.7, side: "left"  as const, driftIndex: 3 },
 ];
+const agentTags: AgentTag[] = cursorTags.map(({ label, color, ink, side }) => ({ label, color, ink, side }));
 
 /* ─── CV Download dropdown ───────────────────────────────── */
 function CvDropdown({ t }: { t: ReturnType<typeof useTranslations<"hero">> }) {
@@ -196,7 +147,7 @@ function CvDropdown({ t }: { t: ReturnType<typeof useTranslations<"hero">> }) {
             className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-50 min-w-55 overflow-hidden rounded-xl border border-line bg-bg/95 shadow-xl shadow-accent/10 backdrop-blur-xl"
           >
             <a
-              href="https://drive.google.com/file/d/1Jp_RSHL_rLUqLN0OK6P_oD6CvZgranp9/view"
+              href="https://drive.google.com/file/d/15i3JbHuB8RQbcVG91F4abl2m9csW7yRv/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
@@ -343,8 +294,8 @@ export function Hero() {
 
       {/* ─── Collaborative cursor tags (above vignette, fades with hero) ─── */}
       <m.div className="absolute inset-0 z-40 pointer-events-none overflow-hidden" style={{ opacity }}>
-        {cursorTags.map((tag) => (
-          <CursorTag key={tag.label} label={tag.label} color={tag.color} x={tag.x} y={tag.y} delay={tag.delay} side={tag.side} driftIndex={tag.driftIndex} />
+        {cursorTags.map((tag, i) => (
+          <CursorTag key={tag.label} tag={agentTags[i]} x={tag.x} y={tag.y} delay={tag.delay} driftIndex={tag.driftIndex} />
         ))}
       </m.div>
 
@@ -366,7 +317,7 @@ export function Hero() {
       >
         <div className="mx-auto max-w-6xl text-center">
           {/* Avatar — CSS animation (no opacity:0 in SSR for LCP) */}
-          <div className="hero-avatar mb-4 flex justify-center sm:mb-6">
+          <div data-build="box" data-label="img · avatar" className="mx-auto mb-4 flex w-fit justify-center sm:mb-6">
             <div className="relative">
               <img
                 src="/images/rayanne-hero.webp"
@@ -391,11 +342,8 @@ export function Hero() {
           </div>
 
           {/* Badge / micro label — CSS animation */}
-          <div className="hero-badge mb-5 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 backdrop-blur-sm sm:mb-8">
-            <TextScramble
-              text="Frontend Lead & Full Stack Developer"
-              className="text-sm font-medium text-accent"
-            />
+          <div data-build="scramble" data-label="badge · role" className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 backdrop-blur-sm sm:mb-8">
+            <span className="text-sm font-medium text-accent">Frontend Lead &amp; Full Stack Developer</span>
           </div>
 
           {/* Title — CSS animation (no opacity:0) so Chrome registers LCP at first paint */}
@@ -403,7 +351,10 @@ export function Hero() {
             {titleWords.map((word, index) => (
               <h1
                 key={index}
-                className="hero-title inline-block font-display text-6xl font-bold tracking-tight sm:text-7xl md:text-8xl lg:text-9xl"
+                data-build="scramble"
+                data-label="h1 · display"
+                data-build-visible
+                className="inline-block font-display text-6xl font-bold tracking-tight sm:text-7xl md:text-8xl lg:text-9xl"
                 style={{
                   background: "linear-gradient(135deg, var(--color-text) 0%, var(--color-accent) 50%, var(--color-accent-hover) 100%)",
                   WebkitBackgroundClip: "text",
@@ -418,17 +369,17 @@ export function Hero() {
           </div>
 
           {/* Headline — CSS animation (no opacity:0 in SSR) so Chrome can pick it as LCP */}
-          <p className="hero-headline mb-6 text-xl text-text-secondary sm:text-2xl md:text-3xl">
+          <p data-build="scramble" data-label="p · headline" className="mb-6 text-xl text-text-secondary sm:text-2xl md:text-3xl">
             {t("headline")}
           </p>
 
           {/* Sub copy — CSS animation */}
-          <p className="hero-sub mx-auto mb-6 max-w-2xl text-base text-text-tertiary sm:mb-12 sm:text-lg">
+          <p data-build="box" data-label="p · sub" className="mx-auto mb-6 max-w-2xl text-base text-text-tertiary sm:mb-12 sm:text-lg">
             {t("sub")}
           </p>
 
           {/* CTA Buttons — CSS animation to avoid hydration flash */}
-          <div className="hero-cta flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div data-build="box" data-label="cta · 2" className="mx-auto flex w-fit flex-col items-center justify-center gap-4 sm:flex-row">
 
             <MagneticButton
               as="a"
@@ -459,7 +410,7 @@ export function Hero() {
           </div>
 
           {/* Social links — CSS animation */}
-          <div className="hero-social mt-5 flex items-center justify-center gap-5 sm:mt-10 lg:mt-14">
+          <div data-build="box" data-label="nav · social" className="mx-auto mt-5 flex w-fit items-center justify-center gap-5 sm:mt-10 lg:mt-14">
 
             {[
               {
@@ -521,7 +472,7 @@ export function Hero() {
           </div>
 
           {/* Scroll indicator — CSS animation */}
-          <div className="hero-scroll mt-4 hidden justify-center sm:mt-8 sm:flex lg:mt-10">
+          <div data-build="box" data-label="scroll" className="mx-auto mt-4 hidden w-fit justify-center sm:mt-8 sm:flex lg:mt-10">
 
             <button
               onClick={scrollToWork}
@@ -549,6 +500,8 @@ export function Hero() {
             "radial-gradient(circle at center, transparent 15%, color-mix(in srgb, var(--color-bg) 70%, transparent) 100%)",
         }}
       />
+
+      <AgentBuild tags={agentTags} />
 
       {/* ─── Bottom gradient line ─── */}
       <div className="absolute bottom-0 left-0 right-0 h-px z-10 bg-linear-to-r from-transparent via-accent/40 to-transparent" />

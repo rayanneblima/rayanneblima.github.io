@@ -8,7 +8,6 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Spotlight } from "@/components/ui/spotlight";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
-import { SplashScreen } from "@/components/ui/splash-screen";
 import { LenisProvider } from "@/components/ui/lenis-provider";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { AnimatedFavicon } from "@/components/ui/animated-favicon";
@@ -132,6 +131,13 @@ export default async function LocaleLayout({
             __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`,
           }}
         />
+        {/* Loading dos agentes (agent-build.tsx): só na home e sem reduced motion.
+            Se o JS não montar em 4 s, a página aparece pronta. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(d){try{if(!/^\\/(?:(?:pt|en|es)\\/?)?$/.test(location.pathname))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('build');setTimeout(function(){if(!window.__rbBuild)d.classList.remove('build')},4000)}catch(e){}})(document.documentElement)`,
+          }}
+        />
         {/* Analytics — deferred until after page is interactive */}
         <script
           dangerouslySetInnerHTML={{
@@ -140,7 +146,6 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-bg text-text antialiased grain">
-        <SplashScreen />
         <CustomCursor />
         <AnimatedFavicon />
         <Spotlight radius={350} brightness={0.06} color="#8B70FF" />
